@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Manzi Joseph Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #050D1F; --navy-mid: #0F2040; --navy-light: #162A52;
+  --gold: #C9A84C; --gold-dim: rgba(201,168,76,0.12);
+  --cyan: #3ECFCF; --cyan-dim: rgba(62,207,207,0.1);
+  --white: #F0F4FF; --white-soft: rgba(240,244,255,0.7); --white-muted: rgba(240,244,255,0.35);
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+  --green: #22c55e; --red: #ef4444;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; min-height: 100vh; }
+
+/* LOGIN */
+#login-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+.login-box {
+  background: var(--navy-mid); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 48px; width: 100%; max-width: 380px;
+}
+.login-box h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.login-box p { color: var(--white-muted); font-size: 13px; margin-bottom: 32px; }
+
+/* DASHBOARD */
+#dashboard { display: none; }
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 220px;
+  background: var(--navy-mid); border-right: 1px solid var(--border);
+  padding: 28px 0; display: flex; flex-direction: column;
+}
+.sidebar-logo { padding: 0 24px 28px; font-size: 18px; font-weight: 500; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.sidebar-logo span { color: var(--gold); }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 24px; color: var(--white-muted); cursor: pointer;
+  transition: all 0.2s; font-size: 13px; border: none; background: none;
+  width: 100%; text-align: left;
+}
+.nav-item:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.nav-item.active { color: var(--gold); background: var(--gold-dim); }
+.nav-icon { font-size: 16px; }
+.sidebar-footer { margin-top: auto; padding: 16px 24px; border-top: 1px solid var(--border); }
+.logout-btn {
+  background: none; border: 1px solid var(--border2); color: var(--white-muted);
+  padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px;
+  width: 100%; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+.main { margin-left: 220px; padding: 40px 48px; }
+.page { display: none; }
+.page.active { display: block; }
+.page-title { font-size: 24px; font-weight: 500; margin-bottom: 8px; }
+.page-sub { color: var(--white-muted); font-size: 13px; margin-bottom: 36px; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 36px; }
+.stat-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+.stat-card .s-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-muted); margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+.stat-card .s-val { font-size: 32px; font-weight: 500; }
+.stat-card .s-val.gold { color: var(--gold); }
+.stat-card .s-val.cyan { color: var(--cyan); }
+
+/* TABLE */
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.table-header h3 { font-size: 16px; font-weight: 500; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left; padding: 10px 14px;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--white-muted); border-bottom: 1px solid var(--border);
+  font-family: 'DM Mono', monospace; font-weight: 300;
+}
+.data-table td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+.badge {
+  font-size: 10px; padding: 3px 8px; border-radius: 2px;
+  font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+}
+.badge-gold { background: var(--gold-dim); color: var(--gold); }
+.badge-cyan { background: var(--cyan-dim); color: var(--cyan); }
+.badge-gray { background: rgba(255,255,255,0.06); color: var(--white-muted); }
+.badge-green { background: rgba(34,197,94,0.12); color: var(--green); }
+.badge-red { background: rgba(239,68,68,0.12); color: var(--red); }
+
+/* FORMS */
+.form-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 32px; margin-bottom: 24px; }
+.form-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 24px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.f-group.full { grid-column: 1 / -1; }
+.f-group label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-muted); font-family: 'DM Mono', monospace; }
+.f-group input, .f-group select, .f-group textarea {
+  background: var(--navy-light); border: 1px solid var(--border2);
+  color: var(--white); padding: 10px 13px; border-radius: 4px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none;
+  transition: border-color 0.2s; resize: vertical;
+}
+.f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--gold); }
+.f-group input::placeholder, .f-group textarea::placeholder { color: var(--white-muted); }
+.f-group select option { background: var(--navy-mid); }
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--white-soft); cursor: pointer; }
+.checkbox-row input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+
+/* BUTTONS */
+.btn { padding: 10px 22px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; border: none; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: #E4C36A; }
+.btn-outline { background: none; border: 1px solid var(--border2); color: var(--white-soft); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-danger { background: none; border: 1px solid rgba(239,68,68,0.3); color: var(--red); }
+.btn-danger:hover { background: rgba(239,68,68,0.1); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+.btn-row { display: flex; gap: 10px; margin-top: 8px; }
+
+/* ALERTS */
+.alert { padding: 12px 16px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; }
+.alert-success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
+.alert-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: var(--red); }
+
+/* LOGIN FORM STYLES */
+.lf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.lf-group label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-muted); font-family: 'DM Mono', monospace; }
+.lf-group input { background: var(--navy-light); border: 1px solid var(--border2); color: var(--white); padding: 12px 14px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+.lf-group input:focus { border-color: var(--gold); }
+
+.messages-list { display: flex; flex-direction: column; gap: 12px; }
+.msg-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+.msg-card.unread { border-left: 3px solid var(--gold); }
+.msg-meta { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; }
+.msg-name { font-weight: 500; }
+.msg-email { color: var(--cyan); font-size: 12px; }
+.msg-company { color: var(--white-muted); font-size: 12px; }
+.msg-date { color: var(--white-muted); font-size: 11px; margin-left: auto; font-family: 'DM Mono', monospace; }
+.msg-body { font-size: 13px; color: var(--white-soft); line-height: 1.7; }
+
+.empty-state { text-align: center; padding: 60px; color: var(--white-muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>Admin Panel</h1>
+    <p>Manzi Joseph Portfolio</p>
+    <div id="login-alert"></div>
+    <div class="lf-group"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"></div>
+    <div class="lf-group"><label>Password</label><input type="password" id="login-password" placeholder="••••••••"></div>
+    <button class="btn btn-gold" style="width:100%; margin-top:8px;" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="sidebar">
+    <div class="sidebar-logo">MJ<span>.</span> Admin</div>
+    <button class="nav-item active" onclick="showPage('overview',this)"><span class="nav-icon">◈</span> Overview</button>
+    <button class="nav-item" onclick="showPage('projects',this)"><span class="nav-icon">◻</span> Projects</button>
+    <button class="nav-item" onclick="showPage('posts',this)"><span class="nav-icon">✦</span> Blog Posts</button>
+    <button class="nav-item" onclick="showPage('messages',this)"><span class="nav-icon">◉</span> Messages</button>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- OVERVIEW -->
+    <div class="page active" id="page-overview">
+      <div class="page-title">Overview</div>
+      <div class="page-sub">Your portfolio at a glance.</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="s-label">Projects</div><div class="s-val gold" id="stat-projects">—</div></div>
+        <div class="stat-card"><div class="s-label">Blog Posts</div><div class="s-val cyan" id="stat-posts">—</div></div>
+        <div class="stat-card"><div class="s-label">Messages</div><div class="s-val" id="stat-messages">—</div></div>
+        <div class="stat-card"><div class="s-label">Unread</div><div class="s-val gold" id="stat-unread">—</div></div>
+      </div>
+      <div class="form-card">
+        <h3>Recent Messages</h3>
+        <div id="overview-messages"><div class="empty-state">Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="page" id="page-projects">
+      <div class="page-title">Projects</div>
+      <div class="page-sub">Manage your portfolio projects.</div>
+
+      <div class="form-card">
+        <h3 id="proj-form-title">Add New Project</h3>
+        <div id="proj-alert"></div>
+        <div class="form-grid">
+          <div class="f-group"><label>Title</label><input id="p-title" placeholder="Project title"></div>
+          <div class="f-group"><label>Slug</label><input id="p-slug" placeholder="project-slug"></div>
+          <div class="f-group"><label>Category</label>
+            <select id="p-category">
+              <option value="fintech">Fintech / EMV</option>
+              <option value="cyber">Cybersecurity</option>
+              <option value="software">Software</option>
+            </select>
+          </div>
+          <div class="f-group"><label>Sort Order</label><input id="p-order" type="number" placeholder="1" value="0"></div>
+          <div class="f-group full"><label>Short Description</label><input id="p-desc" placeholder="One sentence description"></div>
+          <div class="f-group full"><label>Overview (full paragraph)</label><textarea id="p-overview" rows="4" placeholder="Full project overview..."></textarea></div>
+          <div class="f-group full"><label>Tags (comma separated)</label><input id="p-tags" placeholder="EMV, TLV, Go"></div>
+          <div class="f-group full"><label>Stack (comma separated)</label><input id="p-stack" placeholder="Node.js, PostgreSQL, Express"></div>
+          <div class="f-group full"><label>Highlights (one per line)</label><textarea id="p-highlights" rows="4" placeholder="Resolved TVR mismatch issue&#10;Completed 6 network test suites"></textarea></div>
+          <div class="f-group">
+            <label style="opacity:0">_</label>
+            <label class="checkbox-row"><input type="checkbox" id="p-featured"> Featured project</label>
+          </div>
+          <div class="f-group">
+            <label style="opacity:0">_</label>
+            <label class="checkbox-row"><input type="checkbox" id="p-published" checked> Published</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="saveProject()">Save Project</button>
+          <button class="btn btn-outline" onclick="resetProjectForm()">Clear</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="table-header"><h3>All Projects</h3></div>
+        <table class="data-table">
+          <thead><tr>
+            <th>Title</th><th>Category</th><th>Status</th><th>Featured</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="projects-table"><tr><td colspan="5" class="empty-state">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- POSTS -->
+    <div class="page" id="page-posts">
+      <div class="page-title">Blog Posts</div>
+      <div class="page-sub">Write and manage your technical write-ups.</div>
+
+      <div class="form-card">
+        <h3 id="post-form-title">New Post</h3>
+        <div id="post-alert"></div>
+        <div class="form-grid">
+          <div class="f-group"><label>Title</label><input id="b-title" placeholder="Post title"></div>
+          <div class="f-group"><label>Slug</label><input id="b-slug" placeholder="post-slug"></div>
+          <div class="f-group"><label>Category</label><input id="b-category" placeholder="EMV / Cybersecurity / Go"></div>
+          <div class="f-group"><label>Read Time (mins)</label><input id="b-readtime" type="number" value="5"></div>
+          <div class="f-group full"><label>Excerpt</label><input id="b-excerpt" placeholder="One sentence summary shown in the listing"></div>
+          <div class="f-group full"><label>Content (HTML or plain text)</label><textarea id="b-content" rows="10" placeholder="Write your post content here...&#10;&#10;You can use HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;code&gt;, &lt;pre&gt; etc."></textarea></div>
+          <div class="f-group">
+            <label style="opacity:0">_</label>
+            <label class="checkbox-row"><input type="checkbox" id="b-published"> Publish now</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="savePost()">Save Post</button>
+          <button class="btn btn-outline" onclick="resetPostForm()">Clear</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="table-header"><h3>All Posts</h3></div>
+        <table class="data-table">
+          <thead><tr>
+            <th>Title</th><th>Category</th><th>Status</th><th>Published</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="posts-table"><tr><td colspan="5" class="empty-state">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="page" id="page-messages">
+      <div class="page-title">Contact Messages</div>
+      <div class="page-sub">Messages sent through your portfolio contact form.</div>
+      <div id="messages-list"><div class="empty-state">Loading...</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API = 'https://your-backend.railway.app'; // ← UPDATE THIS after Railway deploy
+let token = localStorage.getItem('admin_token');
+let editingProjectId = null;
+let editingPostId = null;
+
+// ── AUTH ──────────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  const alertEl = document.getElementById('login-alert');
+
+  try {
+    const res = await fetch(`${API}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+
+    token = data.token;
+    localStorage.setItem('admin_token', token);
+    showDashboard();
+  } catch (err) {
+    alertEl.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('admin_token');
+  token = null;
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+async function showDashboard() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  loadOverview(); loadProjects(); loadPosts(); loadMessages();
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(`${API}${path}`, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`, ...(options.headers||{}) }
+  });
+  if (res.status === 401 || res.status === 403) { doLogout(); throw new Error('Session expired'); }
+  return res.json();
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── OVERVIEW ───────────────────────────────────────────────
+async function loadOverview() {
+  const [projects, posts, messages] = await Promise.all([
+    api('/api/projects/admin/all'),
+    api('/api/posts/admin/all'),
+    api('/api/admin/messages')
+  ]);
+  document.getElementById('stat-projects').textContent = projects.length;
+  document.getElementById('stat-posts').textContent = posts.length;
+  document.getElementById('stat-messages').textContent = messages.length;
+  const unread = messages.filter(m => !m.read).length;
+  document.getElementById('stat-unread').textContent = unread;
+
+  const el = document.getElementById('overview-messages');
+  const recent = messages.slice(0,5);
+  if (!recent.length) { el.innerHTML = '<div class="empty-state">No messages yet</div>'; return; }
+  el.innerHTML = recent.map(m => `
+    <div class="msg-card ${m.read ? '' : 'unread'}" style="margin-bottom:10px;">
+      <div class="msg-meta">
+        <span class="msg-name">${m.name}</span>
+        <span class="msg-email">${m.email}</span>
+        ${m.company ? `<span class="msg-company">${m.company}</span>` : ''}
+        <span class="msg-date">${new Date(m.created_at).toLocaleDateString()}</span>
+        ${!m.read ? `<span class="badge badge-gold">New</span>` : ''}
+      </div>
+      <div class="msg-body">${m.message}</div>
+    </div>
+  `).join('');
+}
+
+// ── PROJECTS ───────────────────────────────────────────────
+async function loadProjects() {
+  const projects = await api('/api/projects/admin/all');
+  const tbody = document.getElementById('projects-table');
+  if (!projects.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No projects yet</td></tr>'; return; }
+  tbody.innerHTML = projects.map(p => `
+    <tr>
+      <td>${p.title}</td>
+      <td><span class="badge ${p.category === 'fintech' ? 'badge-gold' : p.category === 'cyber' ? 'badge-cyan' : 'badge-gray'}">${p.category}</span></td>
+      <td><span class="badge ${p.published ? 'badge-green' : 'badge-red'}">${p.published ? 'Published' : 'Draft'}</span></td>
+      <td>${p.featured ? '★' : '—'}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="editProject(${p.id})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProject(${p.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function saveProject() {
+  const alertEl = document.getElementById('proj-alert');
+  const body = {
+    title: document.getElementById('p-title').value,
+    slug: document.getElementById('p-slug').value,
+    description: document.getElementById('p-desc').value,
+    overview: document.getElementById('p-overview').value,
+    category: document.getElementById('p-category').value,
+    tags: document.getElementById('p-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+    stack: document.getElementById('p-stack').value.split(',').map(t=>t.trim()).filter(Boolean),
+    highlights: document.getElementById('p-highlights').value.split('\n').map(t=>t.trim()).filter(Boolean),
+    featured: document.getElementById('p-featured').checked,
+    published: document.getElementById('p-published').checked,
+    sort_order: parseInt(document.getElementById('p-order').value) || 0
+  };
+  try {
+    if (editingProjectId) {
+      await api(`/api/projects/${editingProjectId}`, { method:'PUT', body: JSON.stringify(body) });
+    } else {
+      await api('/api/projects', { method:'POST', body: JSON.stringify(body) });
+    }
+    alertEl.innerHTML = `<div class="alert alert-success">Project saved successfully.</div>`;
+    resetProjectForm(); loadProjects();
+  } catch(err) {
+    alertEl.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  }
+}
+
+async function editProject(id) {
+  const projects = await api('/api/projects/admin/all');
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  editingProjectId = id;
+  document.getElementById('proj-form-title').textContent = 'Edit Project';
+  document.getElementById('p-title').value = p.title;
+  document.getElementById('p-slug').value = p.slug;
+  document.getElementById('p-desc').value = p.description || '';
+  document.getElementById('p-overview').value = p.overview || '';
+  document.getElementById('p-category').value = p.category;
+  document.getElementById('p-tags').value = (p.tags||[]).join(', ');
+  document.getElementById('p-stack').value = (p.stack||[]).join(', ');
+  document.getElementById('p-highlights').value = (p.highlights||[]).join('\n');
+  document.getElementById('p-featured').checked = p.featured;
+  document.getElementById('p-published').checked = p.published;
+  document.getElementById('p-order').value = p.sort_order;
+  document.getElementById('page-projects').scrollTo(0,0);
+  window.scrollTo(0,0);
+}
+
+async function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  await api(`/api/projects/${id}`, { method:'DELETE' });
+  loadProjects();
+}
+
+function resetProjectForm() {
+  editingProjectId = null;
+  document.getElementById('proj-form-title').textContent = 'Add New Project';
+  ['p-title','p-slug','p-desc','p-overview','p-tags','p-stack','p-highlights'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('p-order').value = '0';
+  document.getElementById('p-featured').checked = false;
+  document.getElementById('p-published').checked = true;
+  document.getElementById('proj-alert').innerHTML = '';
+}
+
+// ── POSTS ─────────────────────────────────────────────────
+async function loadPosts() {
+  const posts = await api('/api/posts/admin/all');
+  const tbody = document.getElementById('posts-table');
+  if (!posts.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No posts yet</td></tr>'; return; }
+  tbody.innerHTML = posts.map(p => `
+    <tr>
+      <td>${p.title}</td>
+      <td>${p.category || '—'}</td>
+      <td><span class="badge ${p.published ? 'badge-green' : 'badge-red'}">${p.published ? 'Published' : 'Draft'}</span></td>
+      <td style="font-size:11px; font-family:'DM Mono',monospace; color:var(--white-muted);">${p.published_at ? new Date(p.published_at).toLocaleDateString() : '—'}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="editPost(${p.id})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePost(${p.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function savePost() {
+  const alertEl = document.getElementById('post-alert');
+  const body = {
+    title: document.getElementById('b-title').value,
+    slug: document.getElementById('b-slug').value,
+    excerpt: document.getElementById('b-excerpt').value,
+    content: document.getElementById('b-content').value,
+    category: document.getElementById('b-category').value,
+    read_time: parseInt(document.getElementById('b-readtime').value) || 5,
+    published: document.getElementById('b-published').checked
+  };
+  try {
+    if (editingPostId) {
+      await api(`/api/posts/${editingPostId}`, { method:'PUT', body: JSON.stringify(body) });
+    } else {
+      await api('/api/posts', { method:'POST', body: JSON.stringify(body) });
+    }
+    alertEl.innerHTML = `<div class="alert alert-success">Post saved.</div>`;
+    resetPostForm(); loadPosts();
+  } catch(err) {
+    alertEl.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  }
+}
+
+async function editPost(id) {
+  const posts = await api('/api/posts/admin/all');
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  editingPostId = id;
+  document.getElementById('post-form-title').textContent = 'Edit Post';
+  document.getElementById('b-title').value = p.title;
+  document.getElementById('b-slug').value = p.slug;
+  document.getElementById('b-excerpt').value = p.excerpt || '';
+  document.getElementById('b-content').value = p.content || '';
+  document.getElementById('b-category').value = p.category || '';
+  document.getElementById('b-readtime').value = p.read_time || 5;
+  document.getElementById('b-published').checked = p.published;
+  window.scrollTo(0,0);
+}
+
+async function deletePost(id) {
+  if (!confirm('Delete this post?')) return;
+  await api(`/api/posts/${id}`, { method:'DELETE' });
+  loadPosts();
+}
+
+function resetPostForm() {
+  editingPostId = null;
+  document.getElementById('post-form-title').textContent = 'New Post';
+  ['b-title','b-slug','b-excerpt','b-content','b-category'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('b-readtime').value = '5';
+  document.getElementById('b-published').checked = false;
+  document.getElementById('post-alert').innerHTML = '';
+}
+
+// ── MESSAGES ──────────────────────────────────────────────
+async function loadMessages() {
+  const messages = await api('/api/admin/messages');
+  const el = document.getElementById('messages-list');
+  if (!messages.length) { el.innerHTML = '<div class="empty-state">No messages yet</div>'; return; }
+  el.innerHTML = `<div class="messages-list">${messages.map(m => `
+    <div class="msg-card ${m.read ? '' : 'unread'}" id="msg-${m.id}">
+      <div class="msg-meta">
+        <span class="msg-name">${m.name}</span>
+        <span class="msg-email">${m.email}</span>
+        ${m.company ? `<span class="msg-company">· ${m.company}</span>` : ''}
+        <span class="msg-date">${new Date(m.created_at).toLocaleString()}</span>
+        ${!m.read ? `<span class="badge badge-gold">New</span>` : ''}
+      </div>
+      <div class="msg-body">${m.message}</div>
+      ${!m.read ? `<div style="margin-top:12px;"><button class="btn btn-outline btn-sm" onclick="markRead(${m.id})">Mark as Read</button></div>` : ''}
+    </div>
+  `).join('')}</div>`;
+}
+
+async function markRead(id) {
+  await api(`/api/admin/messages/${id}/read`, { method:'PATCH' });
+  loadMessages(); loadOverview();
+}
+
+// ── INIT ──────────────────────────────────────────────────
+document.getElementById('login-password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+if (token) {
+  fetch(`${API}/api/admin/me`, { headers: { Authorization: `Bearer ${token}` } })
+    .then(r => r.ok ? showDashboard() : doLogout())
+    .catch(doLogout);
+}
+</script>
+</body>
+</html>
