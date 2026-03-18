@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manzi Joseph — Payment Technology Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deep:   #050D1F;
+  --navy:        #0A1628;
+  --navy-mid:    #0F2040;
+  --navy-light:  #162A52;
+  --navy-border: rgba(255,255,255,0.07);
+  --navy-border2:rgba(255,255,255,0.12);
+  --gold:        #C9A84C;
+  --gold-light:  #E4C36A;
+  --gold-dim:    rgba(201,168,76,0.12);
+  --gold-dim2:   rgba(201,168,76,0.22);
+  --cyan:        #3ECFCF;
+  --cyan-dim:    rgba(62,207,207,0.1);
+  --cyan-dim2:   rgba(62,207,207,0.2);
+  --white:       #F0F4FF;
+  --white-soft:  rgba(240,244,255,0.75);
+  --white-muted: rgba(240,244,255,0.4);
+  --white-ghost: rgba(240,244,255,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 64px;
+  background: rgba(5,13,31,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--navy-border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 18px;
+  color: var(--white); text-decoration: none; letter-spacing: 0.01em;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--white-muted); text-decoration: none;
+  font-size: 13px; font-weight: 400; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  padding: 8px 20px; border-radius: 3px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-dim) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 88px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: radial-gradient(ellipse at 70% 40%, rgba(62,207,207,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 60%; height: 50%;
+  background: radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 64px; position: relative; z-index: 2;
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 32px; font-weight: 300;
+}
+.eyebrow-line { width: 32px; height: 1px; background: var(--cyan); }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 6vw, 82px);
+  font-weight: 900; line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--white); margin-bottom: 6px;
+}
+h1 em {
+  font-style: italic; color: var(--gold);
+}
+.hero-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px; font-weight: 300;
+  color: var(--white-muted); letter-spacing: 0.06em;
+  margin-bottom: 36px; margin-top: 16px;
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300;
+  color: var(--white-soft); max-width: 420px;
+  line-height: 1.85; margin-bottom: 52px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--gold); color: var(--navy-deep);
+  padding: 14px 32px; border-radius: 3px;
+  text-decoration: none; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.05em; transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid var(--navy-border2); color: var(--white-soft);
+  padding: 13px 32px; border-radius: 3px;
+  text-decoration: none; font-size: 13px; font-weight: 400;
+  letter-spacing: 0.05em; transition: all 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 64px; position: relative; z-index: 2;
+}
+.status-card {
+  width: 100%; max-width: 360px;
+  border: 1px solid var(--navy-border2);
+  border-radius: 12px;
+  background: var(--navy-mid);
+  overflow: hidden;
+}
+.status-card-head {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--navy-border);
+  display: flex; align-items: center; gap: 10px;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.status-head-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--white-muted); font-weight: 300;
+}
+.status-card-top-bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+}
+.status-rows { padding: 8px 0; }
+.status-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 13px 28px; border-bottom: 1px solid var(--navy-border);
+}
+.status-row:last-child { border-bottom: none; }
+.status-key {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--white-muted); font-weight: 300; letter-spacing: 0.04em;
+}
+.status-val {
+  font-size: 13px; color: var(--white); font-weight: 400; text-align: right;
+  max-width: 190px; line-height: 1.4;
+}
+.status-val.gold { color: var(--gold); font-weight: 500; }
+.status-val.cyan { color: var(--cyan); }
+.status-tags {
+  padding: 18px 28px;
+  border-top: 1px solid var(--navy-border);
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.s-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  padding: 4px 10px; border-radius: 2px;
+  background: var(--navy-light); color: var(--cyan);
+  border: 1px solid var(--cyan-dim2);
+}
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--navy-border); margin: 0 64px; }
+
+/* ── SECTIONS ── */
+section { padding: 120px 64px; }
+.section-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; font-weight: 300;
+}
+.section-eyebrow-line { width: 24px; height: 1px; background: var(--gold); }
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.02em; color: var(--white);
+  margin-bottom: 64px;
+}
+h2 em { font-style: italic; color: var(--gold); }
+
+/* ── ABOUT ── */
+#about { background: var(--navy); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: start; }
+.about-text p {
+  font-size: 15px; font-weight: 300;
+  color: var(--white-soft); line-height: 1.9; margin-bottom: 24px;
+}
+.about-text p strong { color: var(--white); font-weight: 500; }
+.certs { margin-top: 40px; border-top: 1px solid var(--navy-border); }
+.cert-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; border-bottom: 1px solid var(--navy-border);
+}
+.cert-left { display: flex; align-items: center; gap: 14px; }
+.cert-pip { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.cert-name { font-size: 13px; color: var(--white-soft); font-weight: 400; }
+.cert-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  padding: 3px 9px; border-radius: 2px;
+  background: var(--gold-dim); color: var(--gold);
+  border: 1px solid var(--gold-dim2);
+}
+.aside-stack { display: flex; flex-direction: column; gap: 24px; }
+.aside-card {
+  background: var(--navy-mid); border: 1px solid var(--navy-border);
+  border-radius: 8px; padding: 28px;
+}
+.aside-card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--white-muted); margin-bottom: 18px; font-weight: 300;
+}
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-item {
+  font-size: 12px; font-weight: 400;
+  padding: 5px 12px; border-radius: 3px;
+  background: var(--navy-light); color: var(--white-soft);
+  border: 1px solid var(--navy-border2);
+}
+
+/* ── PROJECTS ── */
+#projects { background: var(--navy-deep); }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 52px; }
+.f-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 3px;
+  border: 1px solid var(--navy-border2);
+  background: transparent; color: var(--white-muted); cursor: pointer;
+  transition: all 0.2s;
+}
+.f-btn:hover, .f-btn.active {
+  border-color: var(--gold); color: var(--gold); background: var(--gold-dim);
+}
+.projects-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+.proj-card {
+  background: var(--navy-mid);
+  padding: 40px 36px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background 0.25s;
+}
+.proj-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.proj-card:hover::before { transform: scaleX(1); }
+.proj-card:hover { background: var(--navy-light); }
+.proj-cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.proj-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px;
+}
+.cat-f { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-dim2); }
+.cat-c { background: var(--cyan-dim); color: var(--cyan); border: 1px solid var(--cyan-dim2); }
+.cat-s { background: rgba(180,180,255,0.08); color: #a0a0ff; border: 1px solid rgba(180,180,255,0.2); }
+.proj-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; line-height: 1.25;
+  color: var(--white); margin-bottom: 14px;
+}
+.proj-card p {
+  font-size: 13px; font-weight: 300;
+  color: var(--white-muted); line-height: 1.75; margin-bottom: 28px;
+}
+.proj-foot {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.proj-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+.proj-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--white-muted);
+  background: var(--navy); padding: 3px 8px; border-radius: 2px;
+  border: 1px solid var(--navy-border);
+}
+.proj-arrow { color: var(--white-muted); font-size: 18px; transition: color 0.2s, transform 0.2s; }
+.proj-card:hover .proj-arrow { color: var(--gold); transform: translate(3px, -3px); }
+
+/* ── WRITING ── */
+#writing { background: var(--navy); }
+.writing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.w-card {
+  padding-top: 28px;
+  border-top: 1px solid var(--navy-border2);
+  transition: border-color 0.2s; cursor: pointer;
+}
+.w-card:hover { border-color: var(--gold); }
+.w-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--white-muted); margin-bottom: 14px; display: flex; gap: 10px; align-items: center;
+}
+.w-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--white-muted); }
+.w-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; line-height: 1.3;
+  color: var(--white); margin-bottom: 12px; transition: color 0.2s;
+}
+.w-card:hover h3 { color: var(--gold); }
+.w-card p { font-size: 13px; font-weight: 300; color: var(--white-muted); line-height: 1.75; }
+.w-more {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 18px; font-size: 12px; letter-spacing: 0.06em;
+  color: var(--cyan); text-decoration: none; font-weight: 400;
+}
+.placeholder-block {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--navy-border2); border-radius: 8px;
+  padding: 72px; text-align: center;
+}
+.placeholder-block .ph-h { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white-soft); margin-bottom: 10px; }
+.placeholder-block p { font-size: 13px; color: var(--white-muted); font-weight: 300; max-width: 400px; margin: 0 auto; }
+
+/* ── CONTACT ── */
+#contact { background: var(--navy-deep); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+.contact-desc {
+  font-size: 15px; font-weight: 300;
+  color: var(--white-soft); line-height: 1.9; margin-bottom: 48px;
+}
+.contact-links { display: flex; flex-direction: column; }
+.c-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--navy-border);
+  text-decoration: none; color: var(--white-soft); font-size: 14px; font-weight: 300;
+  transition: color 0.2s;
+}
+.c-link:hover { color: var(--gold); }
+.c-link-icon {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--white-muted); width: 24px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.f-group { display: flex; flex-direction: column; gap: 8px; }
+.f-group label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--white-muted); font-weight: 300;
+}
+.f-group input, .f-group textarea {
+  background: var(--navy-mid); border: 1px solid var(--navy-border2);
+  color: var(--white); padding: 13px 16px; border-radius: 4px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300;
+  outline: none; transition: border-color 0.2s; resize: vertical;
+}
+.f-group input:focus, .f-group textarea:focus { border-color: var(--gold); }
+.f-group input::placeholder, .f-group textarea::placeholder { color: var(--white-muted); }
+.btn-submit {
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); padding: 14px 36px; border-radius: 3px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s;
+  align-self: flex-start;
+}
+.btn-submit:hover { background: var(--gold); color: var(--navy-deep); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-deep);
+  border-top: 1px solid var(--navy-border);
+  padding: 28px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--white-muted);
+}
+footer a { color: var(--white-muted); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); }
+.footer-logo span { color: var(--gold); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(5,13,31,0.85); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 40px 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--navy-mid); border: 1px solid var(--navy-border2);
+  border-radius: 12px; max-width: 640px; width: 100%;
+  max-height: 82vh; overflow-y: auto; padding: 52px;
+  position: relative;
+}
+.modal::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+  border-radius: 12px 12px 0 0;
+}
+.modal-x {
+  position: absolute; top: 20px; right: 20px;
+  background: none; border: none; cursor: pointer;
+  color: var(--white-muted); font-size: 18px;
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; transition: background 0.2s;
+}
+.modal-x:hover { background: var(--navy-light); color: var(--white); }
+.modal-cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: 8px;
+}
+.modal-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.06em; color: var(--white-muted);
+  margin-bottom: 28px; font-weight: 300;
+}
+.modal-sec {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin: 24px 0 10px; font-weight: 300;
+}
+.modal p { font-size: 13px; color: var(--white-soft); line-height: 1.85; font-weight: 300; }
+.modal ul { padding-left: 16px; }
+.modal ul li { font-size: 13px; color: var(--white-soft); line-height: 1.8; margin-bottom: 5px; font-weight: 300; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.modal-tag {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  padding: 5px 12px; border-radius: 2px;
+  background: var(--cyan-dim); color: var(--cyan);
+  border: 1px solid var(--cyan-dim2);
+}
+
+/* ── ANIM ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fu { animation: fadeUp 0.75s ease forwards; opacity: 0; }
+.d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; }
+.d3 { animation-delay: 0.32s; } .d4 { animation-delay: 0.48s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 18px 28px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 72px 28px; }
+  section { padding: 80px 28px; }
+  .divider { margin: 0 28px; }
+  .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .projects-grid, .writing-grid { grid-template-columns: 1fr; }
+  .f-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MJ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:88px; padding-bottom:0;">
+  <div class="hero-left">
+    <div class="eyebrow fu d1"><div class="eyebrow-line"></div>Payment Technology · Cybersecurity · Software</div>
+    <h1 class="fu d2"><em>Manzi</em><br>Joseph.</h1>
+    <p class="hero-role fu d3">// Certification Analyst &amp; Payment Systems Engineer</p>
+    <p class="hero-desc fu d3">Specialising in EMV L2/L3 certification, payment terminal integrations, and cybersecurity compliance. Based in Dublin, Ireland. Building things that move money securely.</p>
+    <div class="hero-btns fu d4">
+      <a href="#projects" class="btn-gold">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right fu d2">
+    <div class="status-card">
+      <div class="status-card-top-bar"></div>
+      <div class="status-card-head">
+        <div class="status-dot"></div>
+        <span class="status-head-label">current_status.json</span>
+      </div>
+      <div class="status-rows">
+        <div class="status-row">
+          <span class="status-key">role</span>
+          <span class="status-val">Certification Analyst</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">company</span>
+          <span class="status-val gold">Bluefin Payment Systems</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">experience</span>
+          <span class="status-val cyan">2.5 years</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">networks</span>
+          <span class="status-val" style="font-size:12px; line-height:1.5;">Visa · Mastercard<br>Amex · Discover · Interac</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">location</span>
+          <span class="status-val">Dublin, Ireland</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">availability</span>
+          <span class="status-val cyan">Open to opportunities</span>
+        </div>
+      </div>
+      <div class="status-tags">
+        <span class="s-tag">EMV L2/L3</span>
+        <span class="s-tag">CCNA</span>
+        <span class="s-tag">AWS SAA</span>
+        <span class="s-tag">PGDip CyberSec</span>
+        <span class="s-tag">Go</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div>01 — About</div>
+  <h2>The person behind<br>the <em>terminals.</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Payment Technology Specialist</strong> with deep hands-on experience in EMV certification across major card networks. My day-to-day involves analysing APDU logs, resolving TLV data disputes, and navigating the technical and political complexity of certifying payment terminals with processors like Fiserv and Elavon.</p>
+      <p>Beyond certifications, I'm actively expanding into <strong>cybersecurity</strong> — completing a Higher Diploma in Cybersecurity covering UK GDPR, ISO/IEC 27001:2022, and enterprise risk assessment. I also write Go as a personal project, working toward building payment-related tooling and SDKs.</p>
+      <p>I hold a <strong>CCNA</strong> and <strong>AWS Solutions Architect Associate</strong> certification, and I'm comfortable working across the stack — from low-level EMV protocol debugging to cloud architecture and Android development.</p>
+      <div class="certs">
+        <div class="cert-row">
+          <div class="cert-left"><div class="cert-pip"></div><span class="cert-name">CCNA — Cisco Certified Network Associate</span></div>
+          <span class="cert-badge">Active</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-left"><div class="cert-pip"></div><span class="cert-name">AWS Solutions Architect — Associate</span></div>
+          <span class="cert-badge">Active</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-left"><div class="cert-pip"></div><span class="cert-name">PGDip Cybersecurity</span></div>
+          <span class="cert-badge">In Progress</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-left"><div class="cert-pip"></div><span class="cert-name">EMV L2/L3 — Fiserv &amp; Elavon</span></div>
+          <span class="cert-badge">Ongoing</span>
+        </div>
+      </div>
+    </div>
+    <div class="aside-stack">
+      <div class="aside-card">
+        <div class="aside-card-label">// payment_networks</div>
+        <div class="tag-cloud">
+          <span class="tag-item">Visa</span><span class="tag-item">Mastercard</span>
+          <span class="tag-item">Amex</span><span class="tag-item">Discover / DPAS</span>
+          <span class="tag-item">Interac</span><span class="tag-item">JCB</span><span class="tag-item">UnionPay</span>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">// technical_stack</div>
+        <div class="tag-cloud">
+          <span class="tag-item">Go</span><span class="tag-item">Java / Android</span>
+          <span class="tag-item">Node.js</span><span class="tag-item">Python</span>
+          <span class="tag-item">Docker</span><span class="tag-item">AWS</span>
+          <span class="tag-item">TLV / APDU</span><span class="tag-item">ISO 8583</span>
+          <span class="tag-item">REST APIs</span>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">// terminals &amp; processors</div>
+        <div class="tag-cloud">
+          <span class="tag-item">PAX A920</span><span class="tag-item">PAX A800</span>
+          <span class="tag-item">IDTech VP3350</span>
+          <span class="tag-item">Fiserv</span><span class="tag-item">Elavon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div>02 — Projects</div>
+  <h2>Things I've <em>built</em><br>&amp; shipped.</h2>
+  <div class="filter-bar">
+    <button class="f-btn active" onclick="filter('all',this)">All</button>
+    <button class="f-btn" onclick="filter('fintech',this)">Fintech / EMV</button>
+    <button class="f-btn" onclick="filter('cyber',this)">Cybersecurity</button>
+    <button class="f-btn" onclick="filter('software',this)">Software</button>
+  </div>
+  <div class="projects-grid" id="pg">
+
+    <div class="proj-card" data-cat="fintech" onclick="openModal('emv-cert')">
+      <div class="proj-cats"><span class="proj-cat cat-f">Fintech</span><span class="proj-cat cat-f">EMV L3</span></div>
+      <h3>PAX A920 EMV L3 Certification — Fiserv</h3>
+      <p>End-to-end L3 certification of the PAX A920 against Fiserv PTS North, covering Visa, Mastercard, Amex, and Discover with full APDU log analysis and TVR dispute resolution.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">EMV L3</span><span class="proj-tag">TLV</span><span class="proj-tag">APDU</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="fintech" onclick="openModal('idtech')">
+      <div class="proj-cats"><span class="proj-cat cat-f">Fintech</span><span class="proj-cat cat-f">Contactless</span></div>
+      <h3>IDTech VP3350 EMV Certification — Bluefin</h3>
+      <p>Certification of the IDTech VP3350 contactless reader, including clssparam.xml configuration and Interac Flash test case resolution across multiple kernel versions.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">Contactless</span><span class="proj-tag">Interac</span><span class="proj-tag">XML</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="cyber" onclick="openModal('novagene')">
+      <div class="proj-cats"><span class="proj-cat cat-c">Cybersecurity</span><span class="proj-cat cat-c">Compliance</span></div>
+      <h3>NovaGene Clinics — GDPR &amp; ISO 27001 Assessment</h3>
+      <p>Full data protection compliance assessment for a healthcare organisation — UK GDPR, HFEA regulatory requirements, and ISO/IEC 27001:2022 control gap analysis.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">UK GDPR</span><span class="proj-tag">ISO 27001</span><span class="proj-tag">HFEA</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="cyber" onclick="openModal('oracle')">
+      <div class="proj-cats"><span class="proj-cat cat-c">Cybersecurity</span><span class="proj-cat cat-c">Risk</span></div>
+      <h3>Oracle Fusion Finance — Risk Assessment</h3>
+      <p>Structured risk assessment identifying attack surfaces, control gaps, and mitigations across an Oracle Fusion Finance deployment. Aligned to NIST CSF and ISO 27005.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">NIST</span><span class="proj-tag">ISO 27005</span><span class="proj-tag">Oracle</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="software" onclick="openModal('card-validator')">
+      <div class="proj-cats"><span class="proj-cat cat-s">Software</span><span class="proj-cat cat-f">Fintech</span></div>
+      <h3>Card Validator Android App</h3>
+      <p>Android payment card validation app built with Java and a Node.js/Express REST backend. Luhn algorithm validation, BIN lookup, and network identification end-to-end.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">Java</span><span class="proj-tag">Android</span><span class="proj-tag">Node.js</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="software" onclick="openModal('go-emv')">
+      <div class="proj-cats"><span class="proj-cat cat-s">Software</span><span class="proj-cat cat-f">Open Source</span></div>
+      <h3>go-emv-learn — Payment SDK in Go</h3>
+      <p>An ongoing open-source project building EMV utilities in Go — BER-TLV parsing, tag dictionaries, and the foundation for a full payment SDK born from real certification experience.</p>
+      <div class="proj-foot">
+        <div class="proj-stack"><span class="proj-tag">Go</span><span class="proj-tag">TLV</span><span class="proj-tag">EMV spec</span></div>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div>03 — Writing</div>
+  <h2>Notes from<br>the <em>field.</em></h2>
+  <div class="writing-grid">
+    <div class="placeholder-block">
+      <div class="ph-h">Posts coming soon</div>
+      <p>Technical write-ups on EMV certification, payment security, Go development, and cybersecurity — written from real project experience.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div>04 — Contact</div>
+  <h2>Let's talk<br><em>technology.</em></h2>
+  <div class="contact-wrap">
+    <div>
+      <p class="contact-desc">Open to conversations about payment technology roles, fintech engineering, cybersecurity, or programme management. Based in Dublin — available for remote or hybrid.</p>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/manzijoseph" class="c-link" target="_blank">
+          <span class="c-link-icon">in</span>linkedin.com/in/manzijoseph
+        </a>
+        <a href="https://github.com/manzijoseph" class="c-link" target="_blank">
+          <span class="c-link-icon">gh</span>github.com/manzijoseph
+        </a>
+        <a href="mailto:hello@manzijoseph.dev" class="c-link">
+          <span class="c-link-icon">@</span>hello@manzijoseph.dev
+        </a>
+        <a href="#" class="c-link">
+          <span class="c-link-icon">ie</span>Dublin, Ireland
+        </a>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="f-row">
+          <div class="f-group"><label>Name</label><input type="text" placeholder="Jane Smith" required></div>
+          <div class="f-group"><label>Company</label><input type="text" placeholder="Acme Corp"></div>
+        </div>
+        <div class="f-group"><label>Email</label><input type="email" placeholder="jane@acme.com" required></div>
+        <div class="f-group"><label>Message</label><textarea rows="5" placeholder="Tell me about the opportunity..." required></textarea></div>
+        <button type="submit" class="btn-submit" id="sbtn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">MJ<span>.</span></span>
+  <span>© 2025 Manzi Joseph. All rights reserved.</span>
+  <span>
+    <a href="#about">About</a> &nbsp;·&nbsp;
+    <a href="#projects">Projects</a> &nbsp;·&nbsp;
+    <a href="#writing">Writing</a> &nbsp;·&nbsp;
+    <a href="#contact">Contact</a>
+  </span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="mo" onclick="closeOut(event)">
+  <div class="modal" id="mc">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="mb"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  'emv-cert': {
+    title: 'PAX A920 EMV L3 Certification — Fiserv',
+    cats: [['Fintech','f'],['EMV','f'],['Certification','f']],
+    sub: 'Bluefin Payment Systems · 2023–2024',
+    overview: 'Led the end-to-end EMV L3 certification of the PAX A920 terminal against Fiserv\'s PTS North host processor. This involved designing test case matrices, analysing APDU traces at the byte level, and resolving complex disputes around TVR (Tag 95) mismatches and Card ID Method (Block 19) formatting.',
+    points: [
+      'Resolved TVR (Tag 95) cryptogram mismatch errors blocking Mastercard certification',
+      'Navigated a Card ID Method dispute with Fiserv, demonstrating through APDU evidence that the parsing error was on the processor side',
+      'Configured AID priority settings to resolve conflicts between Visa and Mastercard kernel selection',
+      'Completed Amex, Discover/DPAS, Interac, JCB, and UnionPay test suites',
+      'Managed device transition from PAX A920 (EOL) to PAX A800 mid-certification cycle'
+    ],
+    stack: ['EMV L3','TLV Parsing','APDU Analysis','PAX SDK','Fiserv PTS','ISO 7816']
+  },
+  'idtech': {
+    title: 'IDTech VP3350 EMV Certification — Bluefin',
+    cats: [['Fintech','f'],['Contactless','f']],
+    sub: 'Bluefin Payment Systems · 2024',
+    overview: 'Certified the IDTech VP3350 contactless reader for Bluefin, with focus on contactless payment flows and kernel parameter configuration for multi-network support.',
+    points: [
+      'Configured clssparam.xml for Visa Contactless, Mastercard PayPass, and Interac Flash',
+      'Resolved Interac contactless failures related to TTQ and CVM list configuration',
+      'Collaborated with IDTech engineering to align firmware kernel version with certification requirements',
+      'Documented all deviations and exception handling for network approval submission'
+    ],
+    stack: ['Contactless EMV','Interac Flash','Visa Contactless','XML Config','TLV','IDTech SDK']
+  },
+  'novagene': {
+    title: 'NovaGene Clinics — GDPR & ISO 27001 Assessment',
+    cats: [['Cybersecurity','c'],['Compliance','c'],['GDPR','c']],
+    sub: 'PGDip Cybersecurity Assignment · 2024',
+    overview: 'A comprehensive compliance case study for NovaGene Fertility Clinics, a fictional healthcare organisation. The assessment covered data protection obligations under UK GDPR and HFEA, and mapped existing controls to ISO/IEC 27001:2022 Annex A.',
+    points: [
+      'Identified lawful basis and special category data obligations under UK GDPR Articles 6 and 9',
+      'Assessed HFEA Code of Practice requirements for fertility clinic data retention',
+      'Mapped control gaps to ISO 27001:2022 Annex A domains',
+      'Recommended a DPIA framework, access control revisions, and staff training programme',
+      'Produced board-level executive summary with risk-prioritised recommendations'
+    ],
+    stack: ['UK GDPR','ISO 27001:2022','HFEA','DPIA','Risk Assessment','Infosec Policy']
+  },
+  'oracle': {
+    title: 'Oracle Fusion Finance — Risk Assessment',
+    cats: [['Cybersecurity','c'],['Risk','c']],
+    sub: 'PGDip Cybersecurity Assignment · 2024',
+    overview: 'A structured risk assessment of an Oracle Fusion Finance deployment, identifying key threat vectors, control weaknesses, and residual risk. Applied NIST SP 800-30 and ISO 27005 methodology.',
+    points: [
+      'Identified privilege escalation risk via misconfigured RBAC and unencrypted export paths',
+      'Assessed third-party integration risks across ERP connectors and API gateways',
+      'Calculated likelihood and impact ratings across 12 risk scenarios',
+      'Proposed MFA enforcement, audit logging, and DLP policy controls',
+      'Aligned findings to NIST Cybersecurity Framework core functions'
+    ],
+    stack: ['NIST SP 800-30','ISO 27005','Oracle Fusion','RBAC','Risk Register','CSF']
+  },
+  'card-validator': {
+    title: 'Card Validator Android App',
+    cats: [['Software','s'],['Fintech','f'],['Mobile','s']],
+    sub: 'Personal Project · 2023',
+    overview: 'A learning project to understand the full stack of a payment-adjacent mobile application — frontend Android UI, a REST API backend, and payment card validation logic.',
+    points: [
+      'Implemented Luhn algorithm for card number validation',
+      'Built Node.js/Express REST API with BIN lookup and network identification',
+      'Integrated Retrofit HTTP client in Android for API calls',
+      'Designed real-time card-entry UI with network branding detection',
+      'Used to understand mobile → API → backend pipeline end-to-end'
+    ],
+    stack: ['Java','Android','Retrofit','Node.js','Express','REST API','Luhn Algorithm']
+  },
+  'go-emv': {
+    title: 'go-emv-learn — Payment SDK in Go',
+    cats: [['Software','s'],['Open Source','s'],['Fintech','f']],
+    sub: 'Personal Project · Ongoing · GitHub',
+    overview: 'An ongoing personal project applying EMV certification knowledge programmatically in Go. Goal: a library handling TLV parsing, BER-TLV encoding, tag definitions, and eventually a full open-source payment SDK.',
+    points: [
+      'Implemented BER-TLV parser with support for constructed and primitive tags',
+      'Building tag dictionary covering major EMV tags across Visa, Mastercard, and Amex kernels',
+      'Using this as the vehicle for learning Go idioms: interfaces, error handling, package structure',
+      'Targeting use as a testing utility for certification APDU log analysis',
+      'Repository public on GitHub under go-emv-learn'
+    ],
+    stack: ['Go','TLV','BER-TLV','EMV Spec','GitHub','Open Source']
+  }
+};
+
+const catClass = { f:'cat-f', c:'cat-c', s:'cat-s' };
+
+function openModal(id) {
+  const d = data[id]; if (!d) return;
+  document.getElementById('mb').innerHTML = `
+    <div class="modal-cats">${d.cats.map(([l,t])=>`<span class="proj-cat ${catClass[t]}">${l}</span>`).join('')}</div>
+    <h3>${d.title}</h3>
+    <p class="modal-sub">${d.sub}</p>
+    <div class="modal-sec">// overview</div>
+    <p>${d.overview}</p>
+    <div class="modal-sec">// key highlights</div>
+    <ul>${d.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <div class="modal-sec">// stack</div>
+    <div class="modal-tags">${d.stack.map(s=>`<span class="modal-tag">${s}</span>`).join('')}</div>
+  `;
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('mo').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOut(e) { if (e.target === document.getElementById('mo')) closeModal(); }
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+function filter(cat, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(c => {
+    c.style.display = (cat==='all' || c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('sbtn');
+  btn.textContent = 'Sent ✓'; btn.style.background = 'var(--cyan)';
+  btn.style.borderColor = 'var(--cyan)'; btn.style.color = 'var(--navy-deep)';
+  setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.style.borderColor = ''; btn.style.color = ''; }, 3000);
+}
+
+// Scroll-in animations
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.proj-card,.aside-card,.cert-row,.c-link').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
